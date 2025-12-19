@@ -24,3 +24,288 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Make all form inputs have black text */
+input,
+select,
+textarea {
+  color: #111827 !important;
+  /* text-gray-900 */
+}
+
+input::placeholder {
+  color: #9ca3af !important;
+  /* text-gray-400 */
+}
+
+/* Fix all text to be readable dark color by default */
+p,
+span,
+div,
+li,
+label,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+a {
+  color: inherit;
+}
+
+/* COMPREHENSIVE TEXT COLOR FIX - Override all Tailwind gray text classes to be darker */
+/* This fixes the faded text issue across the entire app */
+/* IMPORTANT: Exclude sidebar (.sidebar, bg-gray-900) and colored backgrounds */
+
+/* Override text-gray-400/500/600 to be darker - but exclude dark backgrounds and colored backgrounds */
+[class*="text-gray-400"]:not(.sidebar *):not([class*="bg-gray-900"] *):not([class*="bg-green-"] *):not([class*="bg-red-"] *):not([class*="bg-blue-"] *),
+[class*="text-gray-500"]:not(.sidebar *):not([class*="bg-gray-900"] *):not([class*="bg-green-"] *):not([class*="bg-red-"] *):not([class*="bg-blue-"] *),
+[class*="text-gray-600"]:not(.sidebar *):not([class*="bg-gray-900"] *):not([class*="bg-green-"] *):not([class*="bg-red-"] *):not([class*="bg-blue-"] *) {
+  color: #374151 !important;
+  /* gray-700 */
+}
+
+/* Keep text-gray-700/800/900 as-is but ensure they're visible */
+[class*="text-gray-700"],
+[class*="text-gray-800"],
+[class*="text-gray-900"] {
+  color: #111827 !important;
+  /* gray-900 */
+}
+
+/* Ensure all dropdown/autocomplete items have dark text */
+.dropdown-item,
+[role="listbox"] *,
+[role="option"],
+[role="menu"] *,
+[role="menuitem"],
+div[class*="dropdown"] p,
+div[class*="dropdown"] span,
+div[class*="absolute"] p,
+div[class*="absolute"] span,
+.autocomplete-option {
+  color: #111827 !important;
+}
+
+/* Force dark text on any element inside white backgrounds */
+.bg-white p,
+.bg-white span,
+.bg-white h1,
+.bg-white h2,
+.bg-white h3,
+.bg-white h4,
+.bg-white label,
+.bg-white div:not([class*="bg-"]) {
+  color: #111827;
+}
+
+/* Custom dark scrollbar for sidebar */
+.dark-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 3px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Responsive table wrapper */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile modal full screen */
+@media (max-width: 640px) {
+  .modal-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .modal-responsive .modal-content {
+    height: calc(100vh - 120px);
+    max-height: none;
+  }
+}
+
+/* Hide on mobile */
+@media (max-width: 1023px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Show only on mobile */
+@media (min-width: 1024px) {
+  .show-mobile-only {
+    display: none !important;
+  }
+}
+
+/* ========================================= */
+/* SIDEBAR MENU STYLES                       */
+/* ========================================= */
+
+/* Sidebar container - exclude from global gray override */
+.sidebar {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+/* Sidebar menu item (parent level) */
+.sidebar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  color: #d1d5db !important;
+  /* gray-300 - readable light text */
+}
+
+.sidebar-menu-item:hover {
+  background-color: #1f2937;
+  color: #ffffff !important;
+}
+
+.sidebar-menu-item.active {
+  background-color: #2563eb;
+  color: #ffffff !important;
+}
+
+.sidebar-menu-item .menu-icon {
+  color: #9ca3af !important;
+  /* gray-400 icon color */
+}
+
+.sidebar-menu-item.active .menu-icon {
+  color: #ffffff !important;
+}
+
+/* Sidebar submenu item (child level) */
+.sidebar-submenu-item {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+  color: #d1d5db !important;
+  /* gray-300 - readable light text */
+}
+
+.sidebar-submenu-item:hover {
+  background-color: #1f2937;
+  color: #ffffff !important;
+}
+
+.sidebar-submenu-item.active {
+  background-color: #2563eb;
+  color: #ffffff !important;
+}
+
+/* Sidebar menu button (expandable parent) */
+.sidebar-menu-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: all 0.15s ease;
+  color: #d1d5db !important;
+  /* gray-300 */
+}
+
+.sidebar-menu-button:hover {
+  background-color: #1f2937;
+}
+
+.sidebar-menu-button.expanded {
+  background-color: #1f2937;
+}
+
+/* Sidebar user section */
+.sidebar-user-name {
+  color: #f9fafb !important;
+  font-weight: 500;
+}
+
+.sidebar-user-email {
+  color: #9ca3af !important;
+  font-size: 0.75rem;
+}
+
+.sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #9ca3af !important;
+  transition: all 0.15s ease;
+}
+
+.sidebar-logout:hover {
+  background-color: #1f2937;
+  color: #ffffff !important;
+}
+
+/* Sidebar header */
+.sidebar-header-subtitle {
+  color: #9ca3af !important;
+  /* gray-400 but visible on dark bg */
+  font-size: 0.75rem;
+}
+
+.sidebar-header-icon {
+  color: #9ca3af !important;
+}
+
+/* ========================================= */
+/* REPORT CARD STYLES                        */
+/* ========================================= */
+
+/* Ensure colored text on report summary cards is not overridden */
+.report-card-green {
+  color: #16a34a !important;
+  /* green-600 */
+}
+
+.report-card-green-dark {
+  color: #15803d !important;
+  /* green-700 */
+}
+
+.report-card-red {
+  color: #dc2626 !important;
+  /* red-600 */
+}
+
+.report-card-red-dark {
+  color: #b91c1c !important;
+  /* red-700 */
+}
+
+.report-card-blue {
+  color: #2563eb !important;
+  /* blue-600 */
+}
+
+.report-card-blue-dark {
+  color: #1d4ed8 !important;
+  /* blue-700 */
+}
