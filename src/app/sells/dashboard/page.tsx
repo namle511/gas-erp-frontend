@@ -238,17 +238,21 @@ export default function SellsDashboardPage() {
                     </h3>
                     <p className="text-sm text-gray-500 mb-2">Click vào phần để filter</p>
                     {data && data.byProvince.length > 0 ? (
-                        <ResponsiveContainer width="100%" height={300}>
-                            <PieChart>
+                        <ResponsiveContainer width="100%" height={350}>
+                            <PieChart margin={{ top: 20, right: 80, bottom: 20, left: 80 }}>
                                 <Pie
                                     data={data.byProvince.slice(0, 10)}
                                     dataKey="revenue"
                                     nameKey="name"
                                     cx="50%"
                                     cy="50%"
-                                    outerRadius={100}
-                                    label={({ name, percent }) => `${name} (${((percent ?? 0) * 100).toFixed(0)}%)`}
-                                    labelLine={false}
+                                    outerRadius={80}
+                                    label={({ name, percent }) => {
+                                        const displayName = name || '';
+                                        const shortName = displayName.length > 12 ? displayName.substring(0, 12) + '...' : displayName;
+                                        return `${shortName} (${((percent ?? 0) * 100).toFixed(0)}%)`;
+                                    }}
+                                    labelLine={true}
                                     onClick={(entry: any) => {
                                         if (entry && entry.id !== undefined) {
                                             handleChartClick('province', entry as ChartItem);
